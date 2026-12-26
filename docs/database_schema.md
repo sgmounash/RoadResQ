@@ -449,3 +449,22 @@ The following details still need explicit team agreement before they are hard-co
 7. Whether multiple live handovers for the same incident/hospital pair remain prohibited.
 
 Until decisions are made, preserve unknown values and avoid inventing facts or rules.
+
+## Recommendation Data and Limitations
+
+Hospital recommendation results are calculated dynamically and are not
+stored as independent clinical decisions.
+
+The prototype uses hospital latitude and longitude for Haversine
+straight-line distance ranking.
+
+Existing capability fields:
+- emergency_department
+- trauma_care
+- icu_available
+
+Unknown capability values remain null and are returned as unknown.
+Hospital availability and readiness are not inferred.
+
+Recommendations require dispatcher verification. No road-distance,
+live availability or clinical suitability integration is implemented.

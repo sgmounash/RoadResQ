@@ -520,3 +520,24 @@ Do not claim these evaluations are complete until they have actually been conduc
 - Public incident-report endpoint requires additional abuse protection before production.
 - Hospital nearby search is straight-line distance and recorded-capability filtering only.
 - Assessment and recommendation rules remain `not_configured` until formally approved.
+
+## Hospital Recommendations
+
+### GET /api/incidents/{incident_id}/recommendations
+
+Protected endpoint requiring X-API-Key.
+
+Query parameters:
+- radius_km: default 50, maximum 500.
+- limit: default 20, maximum 100.
+
+Returns hospitals ordered by Haversine straight-line distance.
+
+The response includes hospital identity, distance, known capabilities,
+unknown capabilities, data provenance and ranking explanation.
+
+Limitations:
+- Straight-line distance only; no road routing.
+- No clinical suitability determination.
+- Hospital availability and readiness remain Unknown.
+- Dispatcher confirmation is required.
