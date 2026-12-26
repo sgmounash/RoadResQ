@@ -6,6 +6,8 @@ from app.schemas.incident import (
     IncidentDispatcherResponse,
     IncidentDispatcherUpdate,
 )
+from app.services.recommendation_service import recommend_hospitals
+
 from app.services.incident_service import (
     create_incident,
     get_incident,
@@ -144,3 +146,23 @@ def patch_incident(
         ),
     }
 
+
+
+@router.get("/{incident_id}/recommendations")
+def get_hospital_recommendations(
+    incident_id: str,
+    radius_km: float = Query(default=50, gt=0, le=500),
+    limit: int = Query(default=20, ge=1, le=100),
+    _: None = Depends(require_dispatcher_api_key),
+):
+    try:
+        result = recommend_hospitals(
+            incident_id=incident_id,
+            radius_km=radius_km,
+            limit=limit,
+        )
+        return {"success": True, "data": result}
+    except ValueError as exc:
+        message = str(exc)
+        code = 404 if message == "Incident not found." else 422
+        raise HTTPException(status_code=code, detail=message)
