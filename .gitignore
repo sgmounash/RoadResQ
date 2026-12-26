@@ -15,6 +15,7 @@ venv/
 .env
 .env.*
 !backend_mongodb/.env.example
+!frontend/.env.example
 
 # Local databases and backups
 *.db
@@ -26,3 +27,4 @@ venv/
 # Editor / OS files
 .vscode/
 .DS_Store
+frontend/.streamlit/secrets.toml

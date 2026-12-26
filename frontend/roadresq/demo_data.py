@@ -1,0 +1,206 @@
+"""Clearly synthetic fixture records for offline frontend demonstration."""
+
+DEMO_NOTICE = (
+    "DEMO MODE — SAMPLE / SIMULATED DATA. Actions affect this Streamlit session only. "
+    "No request is sent to FastAPI or MongoDB."
+)
+
+EMERGENCY_INSTRUCTION = (
+    "CALL 112 IMMEDIATELY. Do not wait for RoadResQ. "
+    "RoadResQ is not connected to emergency services."
+)
+
+SIMULATION_NOTICE = (
+    "SIMULATED NOTIFICATION. RoadResQ sent no message. Statuses and call records are "
+    "prototype entries and do not show that any hospital was contacted or replied."
+)
+
+INITIAL_DEMO_DATA = {
+    "incidents": [
+        {
+            "incident_id": "INC-SAMPLE-001",
+            "incident_status": "Reported",
+            "submitted_at": "2026-12-25T14:20:00+00:00",
+            "reporter_submission": {
+                "accident_type": "Two-wheeler collision",
+                "victims_count": 2,
+                "victims": [
+                    {"victim_ref": "SAMPLE-V1", "consciousness": "Unknown"},
+                    {"victim_ref": "SAMPLE-V2", "consciousness": "Conscious"},
+                ],
+                "location": {
+                    "latitude": 11.0168,
+                    "longitude": 76.9558,
+                    "landmark": "SAMPLE location near central Coimbatore",
+                    "location_status": "provided",
+                },
+                "reporter_contact": {"phone_number": "0000000000", "name": "SAMPLE REPORTER"},
+                "additional_information": "SAMPLE DATA. Use only for interface demonstration.",
+                "submitted_at": "2026-12-25T14:20:00+00:00",
+            },
+            "dispatcher_follow_up": {"visible_bleeding": "Unknown", "severe_bleeding": "Unknown"},
+            "verification": {"required": False, "flags": []},
+            "assessment": {"status": "not_configured", "history": []},
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+        },
+        {
+            "incident_id": "INC-SAMPLE-002",
+            "incident_status": "In progress",
+            "submitted_at": "2026-12-25T14:42:00+00:00",
+            "reporter_submission": {
+                "accident_type": "Unknown",
+                "victims_count": None,
+                "victims": [],
+                "location": None,
+                "reporter_contact": {"phone_number": "0000000001", "name": "SAMPLE REPORTER"},
+                "additional_information": "SAMPLE DATA. Location and victim count unknown.",
+                "submitted_at": "2026-12-25T14:42:00+00:00",
+            },
+            "dispatcher_follow_up": {"visible_bleeding": "Unknown", "trapped_victims": "Unknown"},
+            "verification": {"required": True, "flags": ["Location verification required"]},
+            "assessment": {"status": "not_configured", "history": []},
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+        },
+        {
+            "incident_id": "INC-SAMPLE-003",
+            "incident_status": "Reported",
+            "submitted_at": "2026-12-25T15:05:00+00:00",
+            "reporter_submission": {
+                "accident_type": "Car collision",
+                "victims_count": 1,
+                "victims": [{"victim_ref": "SAMPLE-V3", "consciousness": "Conscious"}],
+                "location": {
+                    "latitude": 11.0242,
+                    "longitude": 76.9672,
+                    "landmark": "SAMPLE location",
+                    "location_status": "provided",
+                },
+                "reporter_contact": {"phone_number": "0000000002", "name": "SAMPLE REPORTER"},
+                "submitted_at": "2026-12-25T15:05:00+00:00",
+            },
+            "dispatcher_follow_up": {},
+            "verification": {"required": False, "flags": []},
+            "assessment": {"status": "not_configured", "history": []},
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+        },
+    ],
+    "hospitals": [
+        {
+            "hospital_id": "HOS-SAMPLE-001",
+            "hospital_name": "SAMPLE Coimbatore General Hospital",
+            "latitude": 11.0168,
+            "longitude": 76.9558,
+            "facility_type": "SAMPLE general hospital",
+            "emergency_department": True,
+            "trauma_care": True,
+            "icu_available": None,
+            "operating_hours": "Unknown",
+            "capability_data_type": "simulated",
+            "source_url": None,
+            "verified_on": None,
+            "capability_sources": None,
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+            "is_simulated": True,
+        },
+        {
+            "hospital_id": "HOS-SAMPLE-002",
+            "hospital_name": "SAMPLE Central Medical Centre",
+            "latitude": 11.0320,
+            "longitude": 76.9700,
+            "facility_type": "SAMPLE medical centre",
+            "emergency_department": None,
+            "trauma_care": None,
+            "icu_available": False,
+            "operating_hours": "Unknown",
+            "capability_data_type": "simulated",
+            "source_url": None,
+            "verified_on": None,
+            "capability_sources": None,
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+            "is_simulated": True,
+        },
+        {
+            "hospital_id": "HOS-SAMPLE-003",
+            "hospital_name": "SAMPLE Northside Emergency Facility",
+            "latitude": 11.0410,
+            "longitude": 76.9480,
+            "facility_type": "SAMPLE emergency facility",
+            "emergency_department": True,
+            "trauma_care": None,
+            "icu_available": None,
+            "operating_hours": "Unknown",
+            "capability_data_type": "simulated",
+            "source_url": None,
+            "verified_on": None,
+            "capability_sources": None,
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+            "is_simulated": True,
+        },
+    ],
+    "ambulances": [
+        {
+            "ambulance_id": "AMB-SIM-001",
+            "ambulance_type": "SAMPLE basic ambulance",
+            "latitude": 11.0180,
+            "longitude": 76.9580,
+            "availability_status": "Available",
+            "assigned_incident_id": None,
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+            "is_simulated": True,
+        },
+        {
+            "ambulance_id": "AMB-SIM-002",
+            "ambulance_type": "SAMPLE ambulance",
+            "latitude": None,
+            "longitude": None,
+            "availability_status": "Assigned",
+            "assigned_incident_id": "INC-SAMPLE-001",
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+            "is_simulated": True,
+        },
+    ],
+    "communications": [
+        {
+            "communication_id": "COM-SIM-001",
+            "incident_id": "INC-SAMPLE-001",
+            "hospital_id": "HOS-SAMPLE-001",
+            "delivery_mode": "simulated",
+            "notification_status": "Pending",
+            "notification_time": None,
+            "acknowledgement_time": None,
+            "phone_call_required": True,
+            "call_status": None,
+            "call_summary": None,
+            "call_attempts": 0,
+            "readiness_status": "Unknown",
+            "readiness_updated_at": None,
+            "status_history": [],
+            "data_type": "simulated",
+            "source": "RoadResQ SAMPLE demo fixture",
+            "is_simulated": True,
+            "notice": SIMULATION_NOTICE,
+        },
+    ],
+    "handovers": [
+        {
+            "handover_id": "HND-SIM-001",
+            "incident_id": "INC-SAMPLE-001",
+            "hospital_id": "HOS-SAMPLE-001",
+            "victims_count": 1,
+            "unconscious_victims": None,
+            "visible_bleeding": None,
+            "handover_status": "Pending",
+            "handover_time": None,
+            "is_simulated": True,
+            "notice": "PROTOTYPE RECORD. No hospital system received this handover.",
+        },
+    ],
+}
