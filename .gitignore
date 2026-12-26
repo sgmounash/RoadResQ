@@ -1,0 +1,28 @@
+
+# RoadResQ secrets
+backend_mongodb/.env
+backend_mongodb/.env.*
+!backend_mongodb/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!backend_mongodb/.env.example
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.backup
+*.backup2
+
+# Editor / OS files
+.vscode/
+.DS_Store
